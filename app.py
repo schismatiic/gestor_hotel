@@ -139,7 +139,7 @@ def calcular_reporte(mes, anio):
 
 
 # ---------------------------------------------------------------------------------------------------------------
-#Interfaz Tkinter
+#Tkinter
 # ---------------------------------------------------------------------------------------------------------------
 class App(tk.Tk):
     def __init__(self):
@@ -174,11 +174,21 @@ class App(tk.Tk):
         ttk.Button(filt_frame, text="Aplicar", command=self.actualizar_vista).pack(side=tk.LEFT, padx=6)
 
         #Treeview principal
-        cols = ("id", "nombre", "rut", "telefono", "procedencia", "monto", "tipo_pago", "llegada", "salida", "habitacion", "tipo_hab")
+        anchos = {
+    "Nombre": 120,
+    "Rut": 100,
+    "Telefono": 100,
+    "Procedencia": 120,
+    "Monto": 80,
+    "Llegada": 100,
+    "Salida": 100,
+    "Habitacion": 80,
+    }
+        cols = ("Nombre", "Rut", "Telefono", "Procedencia", "Monto", "Llegada", "Salida", "Habitacion")
         self.tree = ttk.Treeview(frm, columns=cols, show="headings", height=18)
         for c in cols:
             self.tree.heading(c, text=c)
-            self.tree.column(c, anchor=tk.CENTER)
+            self.tree.column(c, anchor=tk.CENTER, width=anchos[c])
         self.tree.pack(fill=tk.BOTH, expand=True)
 
         self.actualizar_vista()
@@ -195,8 +205,8 @@ class App(tk.Tk):
             self.tree.delete(i)
         for c in registros:
             self.tree.insert("", tk.END, values=(
-                c.id, c.nombre, c.rut, c.telefono, c.procedencia, f"{c.monto:.2f}", c.tipo_pago,
-                c.fecha_llegada.strftime("%Y-%m-%d"), c.fecha_salida.strftime("%Y-%m-%d"), c.habitacion, c.tipo_habitacion
+                c.nombre, c.rut, c.telefono, c.procedencia, f"{c.monto:.2f}",
+                c.fecha_llegada.strftime("%d-%m-%Y"), c.fecha_salida.strftime("%d-%m-%Y"), c.habitacion
             ))
 
     def abrir_form(self):
@@ -330,7 +340,7 @@ class ListaClientes(tk.Toplevel):
                 c.fecha_llegada.strftime("%Y-%m-%d"), c.fecha_salida.strftime("%Y-%m-%d"), c.habitacion, c.tipo_habitacion
             ))
 
-
+# ------------------------------ Ventana de reporte ------------------------------
 class VentanaReporte(tk.Toplevel):
     def __init__(self, parent):
         super().__init__(parent)
